@@ -1,4 +1,26 @@
-# Edge AI PCB Inspection
+<h1 align="center">Edge AI PCB Inspection</h1>
+<p align="center"><strong>Portable computer vision for synthetic PCB classification</strong></p>
+<p align="center">TensorFlow · ONNX Runtime · OpenCV · C++17</p>
+<p align="center"><a href="https://github.com/kaoutar-2024/Edge-AI-PCB-Inspection/actions/runs/48156664748"><img alt="Verified workflow" src="https://img.shields.io/badge/verified%20workflow-passed-brightgreen"></a> <a href="https://github.com/kaoutar-2024/Edge-AI-PCB-Inspection/actions"><img alt="CI" src="https://github.com/kaoutar-2024/Edge-AI-PCB-Inspection/actions/workflows/checks.yml/badge.svg"></a> <img alt="Scope" src="https://img.shields.io/badge/scope-software%20prototype-blue"></p>
+
+## Highlights
+
+- Reproducible synthetic image generator
+- CNN training and ONNX export
+- Python CPU inference and evaluation plots
+- C++ inference prototype
+
+## Visual overview
+
+![Architecture](docs/pipeline.svg)
+
+![Illustrative animation](docs/demo-cycle.svg)
+
+[Verified test results](https://github.com/kaoutar-2024/Edge-AI-PCB-Inspection/actions/runs/48156664748) · [Demo export workflow](https://github.com/kaoutar-2024/Edge-AI-PCB-Inspection/actions/runs/48157199277) · [Validation scope and limitations](docs/validation.md)
+
+The demo workflow is configured to export GIF and MP4 files as artifacts. Check its status before downloading. These are generated simulations, not recordings of a physical installation.
+
+## Project details
 
 A compact image classification pipeline for PCB inspection. The project explores training a convolutional network and exporting it to ONNX for local CPU inference.
 
@@ -44,11 +66,11 @@ The training script creates `models/pcb.onnx` and a class label file. The interf
 
 ## Validation and scope
 
-A dataset and trained weights are not included. Training, export and inference have not yet been verified end to end. Classification is not defect localization. C++ integration and industrial edge hardware deployment are future work. Model scores are not calibrated probabilities.
+A dataset and trained weights are not included. Synthetic training, export and Python evaluation passed in GitHub Actions. Classification is not defect localization. A C++ CLI prototype is included; compilation and hardware deployment remain unverified. Model scores are not calibrated probabilities.
 
 ## Optional synthetic smoke test
 
-In a clean checkout with no existing dataset, run `python generate_demo_data.py` before `python train.py`. The generator creates 260 toy images. Do not run it over a real dataset. See [dataset provenance](docs/dataset.md). No trained weights or measured accuracy are published yet.
+In a clean checkout with no existing dataset, run `python generate_demo_data.py` before `python train.py`. The generator creates 260 toy images. Do not run it over a real dataset. See [dataset provenance](docs/dataset.md). The successful workflow exports weights and evaluation metrics as artifacts.
 
 ## Local inference and evaluation
 
@@ -56,7 +78,7 @@ In a clean checkout with no existing dataset, run `python generate_demo_data.py`
 
 OpenCV resizes RGB inputs to 96 × 96. ONNX Runtime executes the exported model on CPU. The Streamlit interface displays the input, predicted class and class scores.
 
-After training, run `python evaluate.py` to produce `results/evaluation.json` containing precision, recall, F1 and a confusion matrix for the validation split. Run `python -m unittest discover -s tests -v` to check the demo generator. These commands have not yet been executed in the target environment. Synthetic validation is only a smoke test, not industrial performance evidence.
+After training, run `python evaluate.py` to produce `results/evaluation.json` containing precision, recall, F1 and a confusion matrix for the validation split. Run `python -m unittest discover -s tests -v` to check the demo generator. These commands passed in the GitHub Actions environment. Synthetic validation is only a smoke test, not industrial performance evidence.
 
 ## C++ edge inference
 
