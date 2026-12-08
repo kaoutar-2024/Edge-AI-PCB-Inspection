@@ -57,3 +57,7 @@ In a clean checkout with no existing dataset, run `python generate_demo_data.py`
 OpenCV resizes RGB inputs to 96 × 96. ONNX Runtime executes the exported model on CPU. The Streamlit interface displays the input, predicted class and class scores.
 
 After training, run `python evaluate.py` to produce `results/evaluation.json` containing precision, recall, F1 and a confusion matrix for the validation split. Run `python -m unittest discover -s tests -v` to check the demo generator. These commands have not yet been executed in the target environment. Synthetic validation is only a smoke test, not industrial performance evidence.
+
+## C++ edge inference
+
+A Linux-oriented C++17 CLI is available in `cpp/`. It uses OpenCV and ONNX Runtime with the same NHWC input layout and pixel range as the Python model. See [build and deployment instructions](docs/cpp-deployment.md). Compilation, numerical parity and latency measurements remain pending.
