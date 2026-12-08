@@ -21,6 +21,16 @@ jobs:
           TF_NUM_INTEROP_THREADS: '2'
       - run: python evaluate.py
       - run: python visualize_results.py
+      - name: Capture actual PCB inference interface
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          streamlit run app.py --server.headless true --server.port 8501 > /tmp/pcb-ui.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -fsS http://127.0.0.1:8501/_stcore/health && break
+            sleep 1
+          done
+          python tests/capture_ui.py
       - run: python generate_demo.py
       - run: sudo apt-get install -y ffmpeg
       - run: ffmpeg -y -i results/demo.gif -vf "fps=25,format=yuv420p" -movflags +faststart results/demo.mp4
@@ -35,6 +45,7 @@ jobs:
         run: |
             mkdir -p docs/media
             cp results/demo.gif results/demo.mp4 docs/media/
+            cp results/pcb-ui-*.png docs/media/
             cp results/confusion_matrix.png results/dataset_preview.png results/evaluation.json docs/media/
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
