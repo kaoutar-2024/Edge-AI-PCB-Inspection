@@ -18,7 +18,7 @@
 
 [Verified test results](https://github.com/kaoutar-2024/Edge-AI-PCB-Inspection/actions/runs/48156664748) · [Demo export workflow](https://github.com/kaoutar-2024/Edge-AI-PCB-Inspection/actions/runs/48157199277) · [Validation scope and limitations](docs/validation.md)
 
-The demo workflow is configured to export GIF and MP4 files as artifacts. Check its status before downloading. These are generated simulations, not recordings of a physical installation.
+The demo export workflow passed and its artifact is available: **[Download demonstration archive (GIF / MP4)](https://github.com/kaoutar-2024/Edge-AI-PCB-Inspection/actions/runs/48157199277/artifacts/16212752982)**. GitHub sign-in may be required. This archive expires on March 8, 2027; rerun the workflow to regenerate it. The archive also includes the ONNX model, evaluation JSON and result figures. These are generated simulations, not recordings of a physical installation.
 
 ## Project details
 
