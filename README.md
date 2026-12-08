@@ -45,3 +45,7 @@ The training script creates `models/pcb.onnx` and a class label file. The interf
 ## Validation and scope
 
 A dataset and trained weights are not included. Training, export and inference have not yet been verified end to end. Classification is not defect localization. C++/OpenCV integration and industrial edge hardware deployment are future work. Model scores are not calibrated probabilities.
+
+## Optional synthetic smoke test
+
+In a clean checkout with no existing dataset, run `python generate_demo_data.py` before `python train.py`. The generator creates 260 toy images. Do not run it over a real dataset. See [dataset provenance](docs/dataset.md). No trained weights or measured accuracy are published yet.
