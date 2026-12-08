@@ -20,6 +20,26 @@
 
 The demo export workflow passed and its artifact is available: **[Download demonstration archive (GIF / MP4)](https://github.com/kaoutar-2024/Edge-AI-PCB-Inspection/actions/runs/48157199277/artifacts/16212752982)**. GitHub sign-in may be required. This archive expires on March 8, 2027; rerun the workflow to regenerate it. The archive also includes the ONNX model, evaluation JSON and result figures. These are generated simulations, not recordings of a physical installation.
 
+## Generated demonstration and baseline evaluation
+
+![Synthetic PCB inference demonstration](docs/media/demo.gif)
+
+[MP4 demonstration](docs/media/demo.mp4) · [Raw evaluation](docs/media/evaluation.json)
+
+![Synthetic validation examples](docs/media/dataset_preview.png)
+
+![Confusion matrix](docs/media/confusion_matrix.png)
+
+| Metric | Synthetic baseline |
+|---|---:|
+| Accuracy | 50% |
+| Macro precision | 25% |
+| Macro recall | 50% |
+| Macro F1 | 33.33% |
+| Defect recall | 0% |
+
+The evaluated baseline predicted every validation image as normal (30 normal and 30 defective images). The pipeline is operational, but this classifier is not suitable for defect detection. Improving the model and validating it on independent data are necessary next steps.
+
 ## Project details
 
 A compact image classification pipeline for PCB inspection. The project explores training a convolutional network and exporting it to ONNX for local CPU inference.
