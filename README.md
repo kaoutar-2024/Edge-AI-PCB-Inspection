@@ -44,8 +44,16 @@ The training script creates `models/pcb.onnx` and a class label file. The interf
 
 ## Validation and scope
 
-A dataset and trained weights are not included. Training, export and inference have not yet been verified end to end. Classification is not defect localization. C++/OpenCV integration and industrial edge hardware deployment are future work. Model scores are not calibrated probabilities.
+A dataset and trained weights are not included. Training, export and inference have not yet been verified end to end. Classification is not defect localization. C++ integration and industrial edge hardware deployment are future work. Model scores are not calibrated probabilities.
 
 ## Optional synthetic smoke test
 
 In a clean checkout with no existing dataset, run `python generate_demo_data.py` before `python train.py`. The generator creates 260 toy images. Do not run it over a real dataset. See [dataset provenance](docs/dataset.md). No trained weights or measured accuracy are published yet.
+
+## Local inference and evaluation
+
+![Inspection pipeline](docs/pipeline.svg)
+
+OpenCV resizes RGB inputs to 96 × 96. ONNX Runtime executes the exported model on CPU. The Streamlit interface displays the input, predicted class and class scores.
+
+After training, run `python evaluate.py` to produce `results/evaluation.json` containing precision, recall, F1 and a confusion matrix for the validation split. Run `python -m unittest discover -s tests -v` to check the demo generator. These commands have not yet been executed in the target environment. Synthetic validation is only a smoke test, not industrial performance evidence.
