@@ -7,39 +7,39 @@
   ],
   "report": {
     "defect": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
+      "precision": 0.5833333333333334,
+      "recall": 0.23333333333333334,
+      "f1-score": 0.3333333333333333,
       "support": 30.0
     },
     "normal": {
-      "precision": 0.5,
-      "recall": 1.0,
-      "f1-score": 0.6666666666666666,
+      "precision": 0.5208333333333334,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.6410256410256411,
       "support": 30.0
     },
-    "accuracy": 0.5,
+    "accuracy": 0.5333333333333333,
     "macro avg": {
-      "precision": 0.25,
-      "recall": 0.5,
-      "f1-score": 0.3333333333333333,
+      "precision": 0.5520833333333334,
+      "recall": 0.5333333333333333,
+      "f1-score": 0.4871794871794872,
       "support": 60.0
     },
     "weighted avg": {
-      "precision": 0.25,
-      "recall": 0.5,
-      "f1-score": 0.3333333333333333,
+      "precision": 0.5520833333333334,
+      "recall": 0.5333333333333333,
+      "f1-score": 0.4871794871794872,
       "support": 60.0
     }
   },
   "confusion_matrix": [
     [
-      0,
-      30
+      7,
+      23
     ],
     [
-      0,
-      30
+      5,
+      25
     ]
   ]
 }
