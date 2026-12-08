@@ -4,6 +4,8 @@ on:
     paths:
       - 'cpp/**'
       - 'train.py'
+      - 'generate_demo_data.py'
+      - 'inference.py'
       - '.github/workflows/cpp-inference.yml'
   workflow_dispatch:
 permissions:
@@ -40,6 +42,7 @@ jobs:
           import numpy as np
           from inference import Inspector
           inspector = Inspector()
+          checked = 0
           for label in inspector.labels:
               for path in sorted((Path("data/val")/label).glob("*.png"))[:5]:
                   output = subprocess.check_output(["build-cpp/pcb_inspect","models/pcb.onnx","models/classes.txt",str(path)],text=True)
@@ -48,5 +51,7 @@ jobs:
                   for name, score in expected.items():
                       assert abs(float(native[name])-float(score)) < 0.0001, (path,name,native[name],score)
                   assert native["Prediction"] == max(expected,key=expected.get)
+                  checked += 1
                   print(path, native["Prediction"], native["Inference ms"], "ms")
+          assert checked == 10, f"Expected ten images, got {checked}"
           PY
