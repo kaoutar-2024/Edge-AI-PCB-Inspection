@@ -61,3 +61,7 @@ After training, run `python evaluate.py` to produce `results/evaluation.json` co
 ## C++ edge inference
 
 A Linux-oriented C++17 CLI is available in `cpp/`. It uses OpenCV and ONNX Runtime with the same NHWC input layout and pixel range as the Python model. See [build and deployment instructions](docs/cpp-deployment.md). Compilation, numerical parity and latency measurements remain pending.
+
+## Automated checks
+
+[View GitHub Actions runs](https://github.com/kaoutar-2024/Edge-AI-PCB-Inspection/actions). The workflow performs selected prototype checks; a successful run does not establish full runtime integration or hardware validation.
