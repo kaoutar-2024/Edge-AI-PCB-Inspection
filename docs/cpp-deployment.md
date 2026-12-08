@@ -11,3 +11,7 @@ cmake --build build
 ```
 
 Train/export the model first. The executable prints class scores and single-call inference latency, excluding model loading and preprocessing. Compare scores against Python on the same image before reporting parity. This Linux-oriented implementation has not yet been compiled or benchmarked; no embedded hardware performance is claimed.
+
+## Native build verification
+
+The Linux x86-64 C++17 build completed successfully with ONNX Runtime SDK 1.20.1 and OpenCV in [CI run 48159302732](https://github.com/kaoutar-2024/Edge-AI-PCB-Inspection/actions/runs/48159302732). Numerical parity and inference latency checks are still pending. No embedded board deployment has been validated.
