@@ -18,7 +18,7 @@
 
 [Verified test results](https://github.com/kaoutar-2024/Edge-AI-PCB-Inspection/actions/runs/48156664748) · [Demo export workflow](https://github.com/kaoutar-2024/Edge-AI-PCB-Inspection/actions/runs/48157199277) · [Validation scope and limitations](docs/validation.md)
 
-The demo export workflow passed and its artifact is available: **[Download demonstration archive (GIF / MP4)](https://github.com/kaoutar-2024/Edge-AI-PCB-Inspection/actions/runs/48157199277/artifacts/16212752982)**. GitHub sign-in may be required. This archive expires on March 8, 2027; rerun the workflow to regenerate it. The archive also includes the ONNX model, evaluation JSON and result figures. These are generated simulations, not recordings of a physical installation.
+The permanent GIF and MP4 below are generated software demonstrations; actual browser captures are provided separately.
 
 ## Generated demonstration and synthetic validation
 
@@ -94,7 +94,7 @@ The training script creates `models/pcb.onnx` and a class label file. The interf
 
 ## Validation and scope
 
-A dataset and trained weights are not included. Synthetic training, export and Python evaluation passed in GitHub Actions. Classification is not defect localization. A C++ CLI prototype is included; compilation and hardware deployment remain unverified. Model scores are not calibrated probabilities.
+A dataset and trained weights are not included. Synthetic training, export and Python evaluation passed in GitHub Actions. Classification is not defect localization. The C++ CLI compiled and passed numerical parity checks on an earlier synthetic dataset; embedded hardware deployment remains unverified. Model scores are not calibrated probabilities.
 
 ## Optional synthetic smoke test
 
@@ -110,7 +110,7 @@ After training, run `python evaluate.py` to produce `results/evaluation.json` co
 
 ## C++ edge inference
 
-A Linux-oriented C++17 CLI is available in `cpp/`. It uses OpenCV and ONNX Runtime with the same NHWC input layout and pixel range as the Python model. See [build and deployment instructions](docs/cpp-deployment.md). Compilation, numerical parity and latency measurements remain pending.
+A Linux-oriented C++17 CLI is available in `cpp/`. It uses OpenCV and ONNX Runtime with the same NHWC input layout and pixel range as the Python model. See [build and deployment instructions](docs/cpp-deployment.md). [Native CI](https://github.com/kaoutar-2024/Edge-AI-PCB-Inspection/actions/runs/48159302732) verified compilation and ten-image numerical parity on the earlier synthetic dataset, with approximately 0.979 ms mean inference latency on Linux x86-64. All ten predictions were normal; this measures implementation agreement, not classification accuracy. The updated dataset is being checked separately.
 
 ## Automated checks
 
