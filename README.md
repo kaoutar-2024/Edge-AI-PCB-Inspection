@@ -110,7 +110,7 @@ After training, run `python evaluate.py` to produce `results/evaluation.json` co
 
 ## C++ edge inference
 
-A Linux-oriented C++17 CLI is available in `cpp/`. It uses OpenCV and ONNX Runtime with the same NHWC input layout and pixel range as the Python model. See [build and deployment instructions](docs/cpp-deployment.md). [Native CI](https://github.com/kaoutar-2024/Edge-AI-PCB-Inspection/actions/runs/48159302732) verified compilation and ten-image numerical parity on the earlier synthetic dataset, with approximately 0.979 ms mean inference latency on Linux x86-64. All ten predictions were normal; this measures implementation agreement, not classification accuracy. The updated dataset is being checked separately.
+A Linux-oriented C++17 CLI is available in `cpp/`. It uses OpenCV and ONNX Runtime with the same NHWC input layout and pixel range as the Python model. See [build and deployment instructions](docs/cpp-deployment.md). [Native CI](https://github.com/kaoutar-2024/Edge-AI-PCB-Inspection/actions/runs/48159302732) verified compilation and ten-image numerical parity on the earlier synthetic dataset, with approximately 0.979 ms mean inference latency on Linux x86-64. All ten predictions were normal; this measures implementation agreement, not classification accuracy. The updated dataset was subsequently checked successfully (see below).
 
 ## Automated checks
 
@@ -121,3 +121,8 @@ A Linux-oriented C++17 CLI is available in `cpp/`. It uses OpenCV and ONNX Runti
 ![Concept demonstration](docs/demo-cycle.svg)
 
 This animation explains the intended workflow; it is not a runtime recording. Some viewers may display a static frame.
+
+
+### Updated native validation
+
+[Native CI run](https://github.com/kaoutar-2024/Edge-AI-PCB-Inspection/actions/runs/48160668496) passed on the paired synthetic dataset. Python and C++ agreed on all ten predictions and scores within 0.0001. Nine of ten selected inputs were correctly classified (four of five defective, five of five normal). Mean native inference latency was 1.385 ms (range 1.134–1.527 ms) on the Linux CI CPU. This small parity sample is not an independent accuracy benchmark or an embedded hardware measurement.
