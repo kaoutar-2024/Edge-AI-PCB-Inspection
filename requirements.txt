@@ -1,0 +1,6 @@
+tensorflow==2.15.1
+tf2onnx==1.16.1
+onnxruntime
+streamlit
+pillow
+numpy<2
