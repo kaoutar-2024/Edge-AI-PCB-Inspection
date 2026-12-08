@@ -20,7 +20,7 @@
 
 The demo export workflow passed and its artifact is available: **[Download demonstration archive (GIF / MP4)](https://github.com/kaoutar-2024/Edge-AI-PCB-Inspection/actions/runs/48157199277/artifacts/16212752982)**. GitHub sign-in may be required. This archive expires on March 8, 2027; rerun the workflow to regenerate it. The archive also includes the ONNX model, evaluation JSON and result figures. These are generated simulations, not recordings of a physical installation.
 
-## Generated demonstration and baseline evaluation
+## Generated demonstration and synthetic validation
 
 ![Synthetic PCB inference demonstration](docs/media/demo.gif)
 
@@ -30,15 +30,23 @@ The demo export workflow passed and its artifact is available: **[Download demon
 
 ![Confusion matrix](docs/media/confusion_matrix.png)
 
-| Metric | Synthetic baseline |
-|---|---:|
-| Accuracy | 50% |
-| Macro precision | 25% |
-| Macro recall | 50% |
-| Macro F1 | 33.33% |
-| Defect recall | 0% |
+| Metric | Initial baseline | Updated synthetic benchmark |
+|---|---:|---:|
+| Accuracy | 50% | 90% |
+| Macro precision | 25% | 90.72% |
+| Macro recall | 50% | 90% |
+| Macro F1 | 33.33% | 89.96% |
+| Defect recall | 0% | 83.33% |
 
-The evaluated baseline predicted every validation image as normal (30 normal and 30 defective images). The pipeline is operational, but this classifier is not suitable for defect detection. Improving the model and validating it on independent data are necessary next steps.
+The updated benchmark correctly classified 54 of 60 synthetic validation images, including 25 of 30 defective examples. The generator changed between experiments, so these are not controlled comparisons on an identical dataset. No independent industrial test set has been evaluated. [Verified training and capture run](https://github.com/kaoutar-2024/Edge-AI-PCB-Inspection/actions/runs/48159499401).
+
+## Actual browser captures
+
+![Normal input example](docs/media/pcb-ui-normal.png)
+
+![Defective input example](docs/media/pcb-ui-defect.png)
+
+Captured from the running Streamlit application with ONNX inference. Captions refer to input labels, not guaranteed predictions.
 
 ## Project details
 
