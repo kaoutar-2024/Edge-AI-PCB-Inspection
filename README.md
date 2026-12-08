@@ -65,3 +65,9 @@ A Linux-oriented C++17 CLI is available in `cpp/`. It uses OpenCV and ONNX Runti
 ## Automated checks
 
 [View GitHub Actions runs](https://github.com/kaoutar-2024/Edge-AI-PCB-Inspection/actions). The workflow performs selected prototype checks; a successful run does not establish full runtime integration or hardware validation.
+
+## Animated concept demonstration
+
+![Concept demonstration](docs/demo-cycle.svg)
+
+This animation explains the intended workflow; it is not a runtime recording. Some viewers may display a static frame.
